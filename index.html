@@ -7,51 +7,443 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav class="navbar">
-        <h1>Classic Games Suite</h1>
-        <button id="darkModeToggle">Toggle Dark Mode</button>
-    </nav>
-    <div class="container">
-        <div class="game-selection">
-            <button id="snakeBtn">Snake</button>
-            <button id="tictactoeBtn">Tic-Tac-Toe</button>
-            <button id="pongBtn">Pong</button>
-            <button id="breakoutBtn">Breakout</button>
-        </div>
+    <header class="navbar">
+        <h1><span class="logo" aria-hidden="true">🎮</span> Classic Games Suite</h1>
+        <button id="darkModeToggle" aria-pressed="false">Toggle Dark Mode</button>
+    </header>
 
-        <!-- Snake Game -->
-        <div id="snakeGame" class="game-container hidden">
+    <main class="container">
+        <nav class="game-selection" aria-label="Choose a game">
+            <div class="game-group">
+                <span class="group-label">Arcade</span>
+                <div class="group-buttons">
+                    <button id="snakeBtn" aria-pressed="false"><span aria-hidden="true">🐍</span> Snake</button>
+                    <button id="pongBtn" aria-pressed="false"><span aria-hidden="true">🏓</span> Pong</button>
+                    <button id="breakoutBtn" aria-pressed="false"><span aria-hidden="true">🧱</span> Breakout</button>
+                    <button id="tetrisBtn" aria-pressed="false"><span aria-hidden="true">🧩</span> Tetris</button>
+                    <button id="flappyBtn" aria-pressed="false"><span aria-hidden="true">🐤</span> Flappy</button>
+                </div>
+            </div>
+            <div class="game-group">
+                <span class="group-label">Puzzle &amp; Logic</span>
+                <div class="group-buttons">
+                    <button id="tictactoeBtn" aria-pressed="false"><span aria-hidden="true">❌</span> Tic-Tac-Toe</button>
+                    <button id="connect4Btn" aria-pressed="false"><span aria-hidden="true">🔴</span> Connect Four</button>
+                    <button id="g2048Btn" aria-pressed="false"><span aria-hidden="true">🔢</span> 2048</button>
+                    <button id="minesweeperBtn" aria-pressed="false"><span aria-hidden="true">💣</span> Minesweeper</button>
+                    <button id="sudokuBtn" aria-pressed="false"><span aria-hidden="true">🔲</span> Sudoku</button>
+                    <button id="memoryBtn" aria-pressed="false"><span aria-hidden="true">🃏</span> Memory</button>
+                    <button id="simonBtn" aria-pressed="false"><span aria-hidden="true">🎵</span> Simon</button>
+                </div>
+            </div>
+            <div class="game-group">
+                <span class="group-label">Quick Play</span>
+                <div class="group-buttons">
+                    <button id="rpsBtn" aria-pressed="false"><span aria-hidden="true">✂️</span> Rock Paper Scissors</button>
+                    <button id="whackBtn" aria-pressed="false"><span aria-hidden="true">🔨</span> Whack-a-Mole</button>
+                    <button id="hangmanBtn" aria-pressed="false"><span aria-hidden="true">🔤</span> Hangman</button>
+                    <button id="guessBtn" aria-pressed="false"><span aria-hidden="true">🎯</span> Number Guess</button>
+                </div>
+            </div>
+            <div class="game-group">
+                <span class="group-label">Math</span>
+                <div class="group-buttons">
+                    <button id="mathsprintBtn" aria-pressed="false"><span aria-hidden="true">⏱️</span> Math Sprint</button>
+                    <button id="timestablesBtn" aria-pressed="false"><span aria-hidden="true">✖️</span> Times Tables</button>
+                    <button id="hiloBtn" aria-pressed="false"><span aria-hidden="true">⚖️</span> Higher or Lower</button>
+                    <button id="bondsBtn" aria-pressed="false"><span aria-hidden="true">🔟</span> Make Ten</button>
+                    <button id="targetBtn" aria-pressed="false"><span aria-hidden="true">🎯</span> Target Number</button>
+                    <button id="mathmemoryBtn" aria-pressed="false"><span aria-hidden="true">🧠</span> Math Memory</button>
+                    <button id="fractionsBtn" aria-pressed="false"><span aria-hidden="true">🍕</span> Fractions</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Welcome (shown until a game is picked) -->
+        <section id="welcome" class="game-container welcome">
+            <h2>Pick a game to play</h2>
+            <p>Twenty-three classics and brain-teasers in one place. Your best scores are saved in this browser.</p>
+            <p class="hint">Tip: most games support keyboard, mouse and touch.</p>
+        </section>
+
+        <!-- Snake -->
+        <section id="snakeGame" class="game-container hidden">
+            <h2 class="game-title">Snake</h2>
             <canvas id="snakeCanvas" width="400" height="400"></canvas>
-            <div id="snakeScore">Score: 0</div>
+            <div id="snakeScore" class="score">Score: 0</div>
+            <div id="snakeBest" class="best">Best: 0</div>
+            <p class="hint">Arrows / WASD or swipe to move &middot; Space / P to pause &middot; R to restart</p>
             <button id="snakeReset">Reset Snake</button>
-        </div>
+        </section>
 
-        <!-- Tic-Tac-Toe Game -->
-        <div id="tictactoeGame" class="game-container hidden">
+        <!-- Tic-Tac-Toe -->
+        <section id="tictactoeGame" class="game-container hidden">
+            <h2 class="game-title">Tic-Tac-Toe</h2>
+            <label class="option">Mode:
+                <select id="tttMode">
+                    <option value="pvp">2 Players</option>
+                    <option value="cpu">vs Computer</option>
+                </select>
+            </label>
             <div id="status">Player X's turn</div>
+            <div id="tttTally" class="best">X: 0 | O: 0 | Ties: 0</div>
             <div id="board"></div>
-            <button id="reset">Reset Game</button>
-        </div>
+            <button id="reset">New Round</button>
+        </section>
 
-        <!-- Pong Game -->
-        <div id="pongGame" class="game-container hidden">
+        <!-- Pong -->
+        <section id="pongGame" class="game-container hidden">
+            <h2 class="game-title">Pong</h2>
+            <label class="option">Difficulty:
+                <select id="pongDifficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </label>
             <canvas id="pongCanvas" width="600" height="400"></canvas>
-            <div id="pongScore">Player: 0 | AI: 0</div>
+            <div id="pongScore" class="score">Player: 0 | AI: 0</div>
+            <div id="pongWins" class="best">Total wins: 0</div>
+            <p class="hint">Mouse / touch / W S / arrows to move &middot; Space / P to pause &middot; First to 5 wins</p>
             <button id="pongReset">Reset Pong</button>
-        </div>
+        </section>
 
-        <!-- Breakout Game -->
-        <div id="breakoutGame" class="game-container hidden">
+        <!-- Breakout -->
+        <section id="breakoutGame" class="game-container hidden">
+            <h2 class="game-title">Breakout</h2>
             <canvas id="breakoutCanvas" width="480" height="320"></canvas>
-            <div id="breakoutScore">Score: 0</div>
+            <div id="breakoutScore" class="score">Score: 0 | Lives: 3</div>
+            <div id="breakoutBest" class="best">Best: 0</div>
+            <p class="hint">Mouse / touch / arrows / A D to move &middot; Space to launch or pause &middot; R to restart</p>
             <button id="breakoutReset">Reset Breakout</button>
-        </div>
-    </div>
+        </section>
 
-    <script src="main.js"></script>
+        <!-- Memory Match -->
+        <section id="memoryGame" class="game-container hidden">
+            <h2 class="game-title">Memory Match</h2>
+            <div id="memoryStatus" class="score">Moves: 0 | Pairs: 0/8</div>
+            <div id="memoryBest" class="best">Best: -</div>
+            <div id="memoryBoard" class="memory-board"></div>
+            <p class="hint">Flip two cards at a time and find all 8 pairs in as few moves as you can.</p>
+            <button id="memoryReset">New Game</button>
+        </section>
+
+        <!-- Rock Paper Scissors -->
+        <section id="rpsGame" class="game-container hidden">
+            <h2 class="game-title">Rock Paper Scissors</h2>
+            <div id="rpsScore" class="score">You 0 - 0 Computer</div>
+            <div id="rpsResult" class="status-line">First to 3 wins. Pick your move!</div>
+            <div id="rpsChoices" class="rps-choices">
+                <button type="button" aria-label="Rock">🪨<span>Rock</span></button>
+                <button type="button" aria-label="Paper">📄<span>Paper</span></button>
+                <button type="button" aria-label="Scissors">✂️<span>Scissors</span></button>
+            </div>
+            <div id="rpsBest" class="best">Matches won: 0</div>
+            <button id="rpsReset">New Match</button>
+        </section>
+
+        <!-- Simon -->
+        <section id="simonGame" class="game-container hidden">
+            <h2 class="game-title">Simon</h2>
+            <div id="simonStatus" class="status-line">Press Start and repeat the pattern.</div>
+            <div id="simonPads" class="simon-pads">
+                <button type="button" class="pad pad-green" aria-label="Green"></button>
+                <button type="button" class="pad pad-red" aria-label="Red"></button>
+                <button type="button" class="pad pad-yellow" aria-label="Yellow"></button>
+                <button type="button" class="pad pad-blue" aria-label="Blue"></button>
+            </div>
+            <div id="simonBest" class="best">Best: 0</div>
+            <button id="simonStart">Start / Restart</button>
+        </section>
+
+        <!-- Whack-a-Mole -->
+        <section id="whackGame" class="game-container hidden">
+            <h2 class="game-title">Whack-a-Mole</h2>
+            <div id="whackScore" class="score">Score: 0 | Time: 30s</div>
+            <div id="whackStatus" class="status-line">Press Start. You have 30 seconds.</div>
+            <div id="moleGrid" class="mole-grid">
+                <button type="button" class="hole" aria-label="Hole 1"></button>
+                <button type="button" class="hole" aria-label="Hole 2"></button>
+                <button type="button" class="hole" aria-label="Hole 3"></button>
+                <button type="button" class="hole" aria-label="Hole 4"></button>
+                <button type="button" class="hole" aria-label="Hole 5"></button>
+                <button type="button" class="hole" aria-label="Hole 6"></button>
+                <button type="button" class="hole" aria-label="Hole 7"></button>
+                <button type="button" class="hole" aria-label="Hole 8"></button>
+                <button type="button" class="hole" aria-label="Hole 9"></button>
+            </div>
+            <div id="whackBest" class="best">Best: 0</div>
+            <button id="whackStart">Start</button>
+        </section>
+
+        <!-- Hangman -->
+        <section id="hangmanGame" class="game-container hidden">
+            <h2 class="game-title">Hangman</h2>
+            <canvas id="hangmanCanvas" width="200" height="220"></canvas>
+            <div id="hangmanWord" class="hangman-word">_ _ _ _</div>
+            <div id="hangmanStatus" class="status-line">Wrong guesses left: 6</div>
+            <div id="hangmanKeys" class="keys"></div>
+            <div id="hangmanBest" class="best">Streak: 0 | Best streak: 0</div>
+            <p class="hint">Click the letters or type on your keyboard.</p>
+            <button id="hangmanReset">New Word</button>
+        </section>
+
+        <!-- Number Guess -->
+        <section id="guessGame" class="game-container hidden">
+            <h2 class="game-title">Number Guess</h2>
+            <div id="guessStatus" class="status-line">I'm thinking of a number from 1 to 100.</div>
+            <form id="guessForm" class="guess-form">
+                <input id="guessInput" type="number" min="1" max="100" inputmode="numeric" placeholder="1 - 100" aria-label="Your guess">
+                <button type="submit">Guess</button>
+            </form>
+            <div id="guessHistory" class="hint"></div>
+            <div id="guessBest" class="best">Best: -</div>
+            <button id="guessReset">New Game</button>
+        </section>
+
+        <!-- Connect Four -->
+        <section id="connect4Game" class="game-container hidden">
+            <h2 class="game-title">Connect Four</h2>
+            <label class="option">Mode:
+                <select id="c4Mode">
+                    <option value="pvp">2 Players</option>
+                    <option value="cpu">vs Computer</option>
+                </select>
+            </label>
+            <div id="c4Status" class="status-line">Red's turn</div>
+            <div id="c4Tally" class="best">Red: 0 | Yellow: 0 | Draws: 0</div>
+            <div id="c4Board" class="c4-board"></div>
+            <button id="c4Reset">New Round</button>
+        </section>
+
+        <!-- Tetris -->
+        <section id="tetrisGame" class="game-container hidden">
+            <h2 class="game-title">Tetris</h2>
+            <canvas id="tetrisCanvas" width="360" height="480"></canvas>
+            <div id="tetrisScore" class="score">Score: 0 | Lines: 0 | Level: 1</div>
+            <div id="tetrisBest" class="best">Best: 0</div>
+            <p class="hint">Arrows / WASD: move, rotate (up), soft drop (down) &middot; Space: hard drop &middot; P: pause &middot; Touch: tap rotates, swipe moves, swipe down drops</p>
+            <button id="tetrisReset">Reset Tetris</button>
+        </section>
+
+        <!-- Flappy -->
+        <section id="flappyGame" class="game-container hidden">
+            <h2 class="game-title">Flappy</h2>
+            <canvas id="flappyCanvas" width="320" height="480"></canvas>
+            <div id="flappyScore" class="score">Score: 0</div>
+            <div id="flappyBest" class="best">Best: 0</div>
+            <p class="hint">Click / tap / Space to flap &middot; P to pause &middot; R to restart</p>
+            <button id="flappyReset">Reset Flappy</button>
+        </section>
+
+        <!-- 2048 -->
+        <section id="g2048Game" class="game-container hidden">
+            <h2 class="game-title">2048</h2>
+            <div id="g2048Score" class="score">Score: 0</div>
+            <div id="g2048Best" class="best">Best: 0</div>
+            <div id="g2048Status" class="status-line">Join the tiles to reach 2048!</div>
+            <div id="g2048Board" class="board-2048"></div>
+            <p class="hint">Arrows / WASD or swipe to slide the tiles</p>
+            <button id="g2048Reset">New Game</button>
+        </section>
+
+        <!-- Minesweeper -->
+        <section id="minesweeperGame" class="game-container hidden">
+            <h2 class="game-title">Minesweeper</h2>
+            <label class="option">Difficulty:
+                <select id="mineDifficulty">
+                    <option value="easy">Easy (9x9, 10 mines)</option>
+                    <option value="medium">Medium (12x12, 25 mines)</option>
+                    <option value="hard">Hard (16x16, 50 mines)</option>
+                </select>
+            </label>
+            <div id="mineFlags" class="score">Mines left: 10 | Time: 0s</div>
+            <div id="mineStatus" class="status-line"></div>
+            <div id="mineBoard" class="mine-board"></div>
+            <div id="mineBest" class="best">Best: -</div>
+            <p class="hint">Click to reveal &middot; Right-click to flag &middot; On touch, use Flag mode</p>
+            <div class="button-row">
+                <button id="mineFlagMode" class="secondary" aria-pressed="false">Flag mode</button>
+                <button id="mineReset">New Game</button>
+            </div>
+        </section>
+
+        <!-- Sudoku -->
+        <section id="sudokuGame" class="game-container hidden">
+            <h2 class="game-title">Sudoku</h2>
+            <label class="option">Puzzle:
+                <select id="sudokuMode">
+                    <option value="4">4x4 (beginner)</option>
+                    <option value="easy" selected>9x9 Easy</option>
+                    <option value="medium">9x9 Medium</option>
+                    <option value="hard">9x9 Hard</option>
+                </select>
+            </label>
+            <div id="sudokuStatus" class="status-line">Time: 0:00</div>
+            <div id="sudokuBoard" class="sudoku-board"></div>
+            <div id="sudokuPad" class="sudoku-pad"></div>
+            <div id="sudokuBest" class="best">Best: -</div>
+            <p class="hint">Select a cell, then type a number or use the pad &middot; Arrows move &middot; Backspace erases</p>
+            <button id="sudokuNew">New Puzzle</button>
+        </section>
+
+        <!-- Math Sprint -->
+        <section id="mathsprintGame" class="game-container hidden">
+            <h2 class="game-title">Math Sprint</h2>
+            <div class="option-row">
+                <span id="sprintOps" class="checks">
+                    <label><input type="checkbox" value="+" checked> +</label>
+                    <label><input type="checkbox" value="-" checked> &minus;</label>
+                    <label><input type="checkbox" value="*"> &times;</label>
+                    <label><input type="checkbox" value="/"> &divide;</label>
+                </span>
+                <label>Level:
+                    <select id="sprintDifficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </label>
+            </div>
+            <div id="sprintScore" class="score">Score: 0 | Streak: 0 | Time: 60s</div>
+            <div id="sprintQuestion" class="big-question">Ready?</div>
+            <form id="sprintForm" class="guess-form">
+                <input id="sprintInput" type="number" inputmode="numeric" autocomplete="off" placeholder="Answer" aria-label="Your answer" disabled>
+                <button type="submit">Enter</button>
+            </form>
+            <div id="sprintStatus" class="status-line"></div>
+            <div id="sprintBest" class="best">Best: 0</div>
+            <button id="sprintStart">Start</button>
+        </section>
+
+        <!-- Times Tables -->
+        <section id="timestablesGame" class="game-container hidden">
+            <h2 class="game-title">Times Tables</h2>
+            <label class="option">Table:
+                <select id="tablesSelect">
+                    <option value="mix">Mixed (2-12)</option>
+                    <option value="2">2&times;</option><option value="3">3&times;</option><option value="4">4&times;</option>
+                    <option value="5">5&times;</option><option value="6">6&times;</option><option value="7">7&times;</option>
+                    <option value="8">8&times;</option><option value="9">9&times;</option><option value="10">10&times;</option>
+                    <option value="11">11&times;</option><option value="12">12&times;</option>
+                </select>
+            </label>
+            <div id="tablesQuestion" class="big-question">Ready?</div>
+            <div id="tablesOptions" class="options-grid"></div>
+            <div id="tablesStatus" class="status-line"></div>
+            <div id="tablesReview" class="review"></div>
+            <div id="tablesBest" class="best">Best score: 0 / 10</div>
+            <button id="tablesStart">Start</button>
+        </section>
+
+        <!-- Higher or Lower -->
+        <section id="hiloGame" class="game-container hidden">
+            <h2 class="game-title">Higher or Lower</h2>
+            <div id="hiloScore" class="score">Score: 0 | Lives: 3</div>
+            <div class="expr-row">
+                <div id="hiloLeft" class="expr-card">?</div>
+                <div class="vs">vs</div>
+                <div id="hiloRight" class="expr-card">?</div>
+            </div>
+            <div id="hiloChoices" class="button-row">
+                <button type="button" class="secondary" data-choice="left" disabled>&larr; Left is bigger</button>
+                <button type="button" class="secondary" data-choice="equal" disabled>= Equal</button>
+                <button type="button" class="secondary" data-choice="right" disabled>Right is bigger &rarr;</button>
+            </div>
+            <div id="hiloStatus" class="status-line"></div>
+            <div id="hiloBest" class="best">Best: 0</div>
+            <p class="hint">Keys: left arrow, right arrow, down arrow or = for equal</p>
+            <button id="hiloStart">Start</button>
+        </section>
+
+        <!-- Make Ten -->
+        <section id="bondsGame" class="game-container hidden">
+            <h2 class="game-title">Make Ten</h2>
+            <label class="option">Target:
+                <select id="bondsTargetSelect">
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </label>
+            <div id="bondsTarget" class="big-question">Make 10</div>
+            <div class="time-bar"><span id="bondsBar"></span></div>
+            <div id="bondsGrid" class="bonds-grid"></div>
+            <div id="bondsScore" class="score">Pairs: 0</div>
+            <div id="bondsStatus" class="status-line"></div>
+            <div id="bondsBest" class="best">Best: 0</div>
+            <button id="bondsStart">Start</button>
+        </section>
+
+        <!-- Target Number -->
+        <section id="targetGame" class="game-container hidden">
+            <h2 class="game-title">Target Number</h2>
+            <div class="target-label">Reach</div>
+            <div id="targetNumber" class="big-question">000</div>
+            <div id="targetTiles" class="tiles-row"></div>
+            <div id="targetOps" class="button-row">
+                <button type="button" class="secondary op" data-op="+">+</button>
+                <button type="button" class="secondary op" data-op="-">&minus;</button>
+                <button type="button" class="secondary op" data-op="*">&times;</button>
+                <button type="button" class="secondary op" data-op="/">&divide;</button>
+            </div>
+            <div id="targetLog" class="hint"></div>
+            <div id="targetStatus" class="status-line"></div>
+            <div id="targetBest" class="best">Puzzles solved: 0</div>
+            <div class="button-row">
+                <button id="targetUndo" class="secondary">Undo</button>
+                <button id="targetSolution" class="secondary">Show a solution</button>
+                <button id="targetNew">New Puzzle</button>
+            </div>
+        </section>
+
+        <!-- Math Memory -->
+        <section id="mathmemoryGame" class="game-container hidden">
+            <h2 class="game-title">Math Memory</h2>
+            <div id="mmStatus" class="score">Moves: 0 | Pairs: 0/8</div>
+            <div id="mmBest" class="best">Best: -</div>
+            <div id="mmBoard" class="memory-board"></div>
+            <p class="hint">Match each sum with its answer, such as 6 &times; 7 with 42.</p>
+            <button id="mmReset">New Game</button>
+        </section>
+
+        <!-- Fractions -->
+        <section id="fractionsGame" class="game-container hidden">
+            <h2 class="game-title">Fraction Match</h2>
+            <div id="fractionsQuestion" class="big-question small">Ready?</div>
+            <div id="fractionsPie" class="fraction-pie" role="img" hidden></div>
+            <div id="fractionsOptions" class="options-grid"></div>
+            <div id="fractionsStatus" class="status-line"></div>
+            <div id="fractionsBest" class="best">Best score: 0 / 10</div>
+            <button id="fractionsStart">Start</button>
+        </section>
+    </main>
+
+    <!-- Game scripts must load before main.js, which instantiates them -->
     <script src="snake.js"></script>
     <script src="tictactoe.js"></script>
     <script src="pong.js"></script>
     <script src="breakout.js"></script>
+    <script src="memory.js"></script>
+    <script src="rps.js"></script>
+    <script src="simon.js"></script>
+    <script src="whack.js"></script>
+    <script src="hangman.js"></script>
+    <script src="guess.js"></script>
+    <script src="connect4.js"></script>
+    <script src="tetris.js"></script>
+    <script src="flappy.js"></script>
+    <script src="game2048.js"></script>
+    <script src="minesweeper.js"></script>
+    <script src="sudoku.js"></script>
+    <script src="mathsprint.js"></script>
+    <script src="timestables.js"></script>
+    <script src="hilo.js"></script>
+    <script src="bonds.js"></script>
+    <script src="target.js"></script>
+    <script src="mathmemory.js"></script>
+    <script src="fractions.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
